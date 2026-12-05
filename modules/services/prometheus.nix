@@ -167,6 +167,16 @@ module {
               }
             ];
           }
+          {
+            job_name = "shellyplug";
+            static_configs = [
+              {
+                targets = [
+                  "tomato:${toString myconfig.services.shellyplug-exporter.port}"
+                ];
+              }
+            ];
+          }
         ];
 
         exporters.tailscale = {

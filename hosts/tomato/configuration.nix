@@ -165,6 +165,17 @@ delib.host {
         enable = true;
         dir = "/nas/files/Public";
       };
+      shellyplug-exporter = {
+        enable = true;
+        plugs = [
+          {
+            name = "PC";
+            host = "10.0.3.10";
+            authUsername = "admin";
+            authPasswordSecret = "shelly_password";
+          }
+        ];
+      };
     };
   };
 
