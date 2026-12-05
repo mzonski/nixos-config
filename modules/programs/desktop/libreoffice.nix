@@ -9,5 +9,5 @@ delib.module {
 
   options = delib.singleEnableOption host.isDesktop;
 
-  home.ifEnabled.home.packages = [ pkgs.libreoffice-fresh ];
+  home.ifEnabled.home.packages = [ pkgs.libreoffice ];
 }

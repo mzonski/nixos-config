@@ -101,7 +101,7 @@ update-%: ## Update host %
 
 reboot-%: ## Reboot host %
 	@echo "Rebooting remote machine..."
-	ssh $(USERNAME)@$* "sudo reboot"
+	ssh $(USERNAME)@$* "sudo systemctl reboot"
 
 ##@ ISO images
 

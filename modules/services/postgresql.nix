@@ -69,7 +69,7 @@ module {
         enable = true;
         enableJIT = false;
         enableTCPIP = true;
-        package = pkgs.postgresql;
+        package = pkgs.postgresql_17;
         inherit dataDir;
 
         checkConfig = true;

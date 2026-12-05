@@ -10,14 +10,16 @@
 let
   inherit (delib) module;
   inherit (lib) mkIf;
+
+  keyOwner = "zonni";
 in
 module {
   name = "toplevel.gnupg";
 
-  myconfig.always.keys.gpg.${homeManagerUser} = "/run/secrets/gpg_public_${homeManagerUser}";
+  myconfig.always.keys.gpg.${keyOwner} = "/run/secrets/gpg_public_${keyOwner}";
 
   nixos.always = {
-    sops.secrets."gpg_public_${homeManagerUser}" = {
+    sops.secrets."gpg_public_${keyOwner}" = {
       owner = homeManagerUser;
       mode = "0400";
     };

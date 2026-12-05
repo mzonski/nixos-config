@@ -11,7 +11,7 @@ delib.host {
   secretsFile = ./secrets.yaml;
 
   homeManagerSystem = system;
-  home.home.stateVersion = "26.05";
+  home.home.stateVersion = "26.11";
 
   myconfig = {
     admin.username = "zonni";
@@ -181,7 +181,7 @@ delib.host {
 
   nixos = {
     nixpkgs.hostPlatform = system;
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
 
     imports = [
       "${inputs.nixZpkgs.nixosHardware.path}/common/cpu/intel/alder-lake/default.nix"

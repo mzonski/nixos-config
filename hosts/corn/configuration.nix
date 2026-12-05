@@ -13,7 +13,7 @@ delib.host {
   secretsFile = ./secrets.yaml;
 
   homeManagerSystem = system;
-  home.home.stateVersion = "26.05";
+  home.home.stateVersion = "26.11";
 
   myconfig =
     { myconfig, ... }:
@@ -115,7 +115,7 @@ delib.host {
 
   nixos = {
     nixpkgs.hostPlatform = system;
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
     hardware.enableRedistributableFirmware = true;
 
     imports = [
@@ -126,16 +126,6 @@ delib.host {
 
     #boot.kernelPackages = pkgs.linuxPackages_latest;
     #boot.kernelPackages = pkgs.linuxPackages_zen;
-
-    boot.kernelPatches = [
-      {
-        name = "usb-pci-quirks-always-assert-xhci-os-ownership-v6";
-        patch = pkgs.fetchpatch {
-          url = "https://lore.kernel.org/all/179338900780.73175.16604680938007633313@gmail.com/raw";
-          hash = "sha256-ZVj79WDF1RCj7l+uqGlrm7gje8lLutDT1Cz7oU3KU6I=";
-        };
-      }
-    ];
 
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v4;
     boot.loader.grub.memtest86.enable = true;
@@ -150,8 +140,8 @@ delib.host {
 
     security.polkit.enable = true;
 
-    services.scx.enable = true;
-    services.scx.scheduler = "scx_lavd";
+    services.scx-loader.enable = true;
+    services.scx-loader.config.default_sched = "scx_lavd";
 
     hardware.i2c.enable = true;
 

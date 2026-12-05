@@ -28,18 +28,27 @@ kernel.stdenv.mkDerivation {
     substituteInPlace Makefile --replace-warn "make W=1 C=1" "make"
   '';
 
-  makeFlags = [
-    "KERNELRELEASE=${kernel.modDirVersion}"
-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-  ]
-  ++ lib.optionals isClang [
-    "LLVM=1"
-    "CC=clang"
+  makeFlags =
+    kernel.commonMakeFlags
+    ++ [
+      "INSTALL_MOD_PATH=${placeholder "out"}"
+      "INSTALL_MOD_DIR=kernel/drivers/hwmon"
+      "DEPMOD=true"
+      "KERNELRELEASE=${kernel.modDirVersion}"
+      "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    ]
+    ++ lib.optionals isClang [
+      "LLVM=1"
+      "CC=clang"
+    ];
+
+  installFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)"
   ];
 
-  installPhase = ''
-    install drivers/hwmon/asus_rog_ryujin.ko -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon
-  '';
+  installTargets = [ "modules_install" ];
 
   meta = with lib; {
     description = "ASUS ROG Ryujin III Extreme hwmon driver (${version})";

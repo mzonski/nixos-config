@@ -70,9 +70,6 @@ module {
         };
       };
 
-      # Owned by the parent's owner (not qbittorrent): systemd-tmpfiles refuses to
-      # chown/set ACLs across a zonni -> qbittorrent ownership change in the path.
-      # qbittorrent gets its access through the ACL instead.
       systemd.tmpfiles.rules = [
         "d ${cfg.downloadsDir} - ${homeManagerUser} ${group} - -"
         "a+ ${cfg.downloadsDir} - - - - ${acl}"

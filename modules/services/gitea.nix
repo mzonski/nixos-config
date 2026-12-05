@@ -235,7 +235,6 @@ module {
             };
             server = {
               HTTP_PORT = cfg.uiPort;
-              DOMAIN = gitDomain;
               ROOT_URL = domain;
               SSH_PORT = 22;
               LANDING_PAGE = "login";

@@ -5,6 +5,8 @@
 }:
 let
   inherit (delib) module singleEnableOption;
+
+  pkg = pkgs.solaar;
 in
 module {
   name = "hardware.logitech";
@@ -12,14 +14,19 @@ module {
   options = singleEnableOption false;
 
   nixos.ifEnabled =
+
     { cfg, ... }:
     {
-      hardware.logitech.wireless.enableGraphical = true;
+      programs.solaar = {
+        enable = true;
+        package = pkg;
+      };
+
       hardware.logitech.wireless.enable = true;
       services.system76-scheduler.assignments."games".matchers = [
-        "\"${pkgs.solaar}/bin/.solaar-wrapped\""
-        "\"${pkgs.solaar}/bin/solaar-cli\""
-        "\"${pkgs.solaar}/bin/solaar\""
+        "\"${pkg}/bin/.solaar-wrapped\""
+        "\"${pkg}/bin/solaar-cli\""
+        "\"${pkg}/bin/solaar\""
       ];
 
       services.udev.extraRules = ''
@@ -38,7 +45,7 @@ module {
         WantedBy = [ "default.target" ];
       };
       Service = {
-        ExecStart = "${pkgs.solaar}/bin/solaar --window=hide";
+        ExecStart = "${pkg}/bin/solaar --window=hide";
         Restart = "on-failure";
       };
     };

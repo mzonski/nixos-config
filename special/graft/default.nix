@@ -26,7 +26,6 @@ delib.module {
     ];
 
     image.baseName = lib.mkForce "graft-${host.name}";
-    isoImage.isoBaseName = lib.mkForce "graft-${host.name}";
     isoImage.squashfsCompression = "zstd -Xcompression-level 6";
 
     hardware.enableAllHardware = true;

@@ -13,6 +13,11 @@ module {
   options = singleEnableOption host.isDesktop;
 
   nixos.ifEnabled = {
+    nixpkgs.config.permittedInsecurePackages = [
+      "clion-2026.2.4.1"
+      "rider-2026.2.4"
+    ];
+
     # Jetbrains IDEs still have weak wayland support and cannot idle inhibit/shutdown on reboot
     systemd.services.kill-jetbrains-ides =
       let

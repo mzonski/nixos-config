@@ -18,7 +18,7 @@ let
     boolOption
     ;
 
-  coolercontrolPkg = pkgs.local.coolercontrol;
+  coolercontrolPkg = pkgs.coolercontrol;
 in
 module {
   name = "services.coolercontrol";

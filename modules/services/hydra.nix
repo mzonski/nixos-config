@@ -61,7 +61,6 @@ module {
         enable = true;
         hydraURL = cfg.domainUrl;
         notificationSender = "hydra@homelab";
-        buildMachinesFiles = [ ];
         useSubstitutes = true;
         listenHost = "127.0.0.1";
         smtpHost = "127.0.0.1";
@@ -71,6 +70,12 @@ module {
           binary_cache_secret_key_file = ${config.sops.secrets.hydra_binary_cache_secret_private.path}
         '';
       };
+
+      services.hydra-builder = {
+        enable = true;
+        queueRunnerAddr = "http://[::1]:${toString config.services.hydra.queueRunner.grpc.port}";
+      };
+      systemd.services.hydra-builder.after = [ "hydra-queue-runner.service" ];
 
       systemd.services.hydra-init = {
         after = [ "postgresql.service" ];
@@ -96,10 +101,6 @@ module {
         "git+ssh://github.com/"
         "git+ssh://tomato/"
         "git+ssh://gitea@git.${host.name}.${myconfig.homelab.domain}/"
-      ];
-
-      nixpkgs.config.permittedInsecurePackages = [
-        "hydra-0-unstable-2026-03-13"
       ];
     };
 }

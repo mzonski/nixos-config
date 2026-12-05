@@ -11,7 +11,7 @@ delib.host {
   type = "desktop";
 
   homeManagerSystem = system;
-  home.home.stateVersion = "26.05";
+  home.home.stateVersion = "26.11";
 
   myconfig = {
     admin.username = "zonni";
@@ -57,7 +57,7 @@ delib.host {
 
   nixos = {
     nixpkgs.hostPlatform = system;
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
     boot.kernelPackages = pkgs.linuxPackages_zen;
 
     imports = [

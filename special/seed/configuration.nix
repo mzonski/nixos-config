@@ -16,7 +16,7 @@ delib.host {
   type = "minimal";
 
   homeManagerSystem = system;
-  home.home.stateVersion = "26.05";
+  home.home.stateVersion = "26.11";
 
   myconfig = {
     admin.username = homeManagerUser;
@@ -24,7 +24,6 @@ delib.host {
 
   nixos = {
     image.baseName = lib.mkForce "seed";
-    isoImage.isoBaseName = lib.mkForce "seed";
 
     boot.nixStoreMountOpts = [
       "rw"
@@ -36,7 +35,7 @@ delib.host {
     boot.loader.systemd-boot.enable = lib.mkForce false;
 
     nixpkgs.hostPlatform = system;
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
 
     imports = [
       (modulesPath + "/installer/cd-dvd/installation-cd-base.nix")
@@ -73,7 +72,7 @@ delib.host {
     services.qemuGuest.enable = true;
 
     networking = {
-      hostName = lib.mkForce config.isoImage.isoBaseName;
+      hostName = lib.mkForce config.image.baseName;
       firewall.enable = lib.mkForce false;
     };
     networking.useDHCP = lib.mkForce false;

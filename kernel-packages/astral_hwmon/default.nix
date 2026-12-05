@@ -26,17 +26,26 @@ kernel.stdenv.mkDerivation {
 
   buildFlags = [ "module" ];
 
-  makeFlags = [
-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-  ]
-  ++ lib.optionals isClang [
-    "LLVM=1"
-    "CC=clang"
+  makeFlags =
+    kernel.commonMakeFlags
+    ++ [
+      "INSTALL_MOD_PATH=${placeholder "out"}"
+      "INSTALL_MOD_DIR=kernel/drivers/hwmon"
+      "DEPMOD=true"
+      "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    ]
+    ++ lib.optionals isClang [
+      "LLVM=1"
+      "CC=clang"
+    ];
+
+  installFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)/driver"
   ];
 
-  installPhase = ''
-    install driver/astral-hwmon.ko -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon
-  '';
+  installTargets = [ "modules_install" ];
 
   meta = with lib; {
     description = "Per-pin 12VHPWR monitoring for ASUS ROG Astral cards (${version})";

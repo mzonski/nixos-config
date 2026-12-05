@@ -109,7 +109,7 @@ module {
           path = "${homeconfig.xdg.dataHome}/zsh/history";
         };
         shellAliases = {
-          ls = if stdenv.isLinux then "ls --color" else "ls -G";
+          ls = if stdenv.hostPlatform.isLinux then "ls --color" else "ls -G";
           cdgit = "cd ~/git";
           cdnix = "cd ~/git/nixos-config";
           watch = "watch ";

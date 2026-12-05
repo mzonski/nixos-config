@@ -1,4 +1,9 @@
-{ delib, pkgs, ... }:
+{
+  delib,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   inherit (delib) module singleEnableOption;
@@ -20,6 +25,9 @@ module {
       boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
 
       boot.kernelParams = [ "cgroup_enable=cpuset" ];
+
+      # Permit only me to run rootless docker
+      systemd.user.services.docker.unitConfig.ConditionUser = lib.mkForce username;
 
       virtualisation.docker = {
         storageDriver = "btrfs"; # TODO: condition?

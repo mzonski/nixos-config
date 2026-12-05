@@ -69,6 +69,11 @@ module {
           templates.grafana-image-renderer-env.content = ''
             AUTH_TOKEN=${config.sops.placeholder.grafana_renderer_token}
           '';
+          templates.grafana-influxdb-auth-header = {
+            content = "Token ${config.sops.placeholder.influxdb_grafana_read_token}";
+            owner = serviceName;
+            group = serviceName;
+          };
         };
 
       systemd.services.grafana = {
@@ -189,7 +194,7 @@ module {
                 httpHeaderName1 = "Authorization";
               };
               secureJsonData = {
-                httpHeaderValue1 = "Token $__file{${config.sops.secrets.influxdb_grafana_read_token.path}}";
+                httpHeaderValue1 = "$__file{${config.sops.templates.grafana-influxdb-auth-header.path}}";
               };
             })
           ];

@@ -39,7 +39,6 @@ module {
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
-        jack.enable = true;
 
         wireplumber.extraConfig.noSuspension."monitor.alsa.rules" = [
           {

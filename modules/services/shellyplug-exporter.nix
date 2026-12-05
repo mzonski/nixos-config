@@ -78,7 +78,6 @@ module {
       systemd.services.${serviceName} = {
         description = "Shelly Plug Prometheus exporter";
         wantedBy = [ "multi-user.target" ];
-        # zfs.target only exists on hosts with ZFS (corn has none)
         after = [ "network-online.target" ] ++ lib.optional config.boot.zfs.enabled "zfs.target";
         wants = [ "network-online.target" ];
         requires = lib.optional config.boot.zfs.enabled "zfs.target";
@@ -96,7 +95,7 @@ module {
           AmbientCapabilities = "";
           CapabilityBoundingSet = "";
           LockPersonality = true;
-          MemoryDenyWriteExecute = true;
+          MemoryDenyWriteExecute = false;
           NoNewPrivileges = true;
           PrivateDevices = true;
           PrivateTmp = "disconnected";
