@@ -72,5 +72,26 @@ delib.host {
         persistencedSha256 = "sha256-FpGzhArrvR1nEt8lKDzNEnbvHvGP36gL1dINvpDAkpA=";
       };
     };
+
+    specialisation.vfio.configuration = {
+      myconfig.features.virt-manager.vfio-passtrough = {
+        enable = lib.mkForce true;
+        autoBindDevices = true;
+      };
+
+      boot.blacklistedKernelModules = [
+        "nvidia"
+        "nvidia_drm"
+        "nvidia_modeset"
+        "nvidia_uvm"
+        "nvidiafb"
+      ];
+
+      services.xserver.videoDrivers = lib.mkForce [ "amdgpu" ];
+      hardware.nvidia.prime.offload.enable = lib.mkForce false;
+      hardware.nvidia.modesetting.enable = lib.mkForce false;
+      hardware.nvidia.powerManagement.enable = lib.mkForce false;
+      hardware.nvidia.powerManagement.finegrained = lib.mkForce false;
+    };
   };
 }
