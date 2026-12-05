@@ -66,6 +66,7 @@ module {
         listenAddress = "127.0.0.1";
         port = cfg.uiPort;
         globalConfig.scrape_interval = "10s";
+        retentionTime = "90d";
 
         # TODO: Refactor
         scrapeConfigs = [
