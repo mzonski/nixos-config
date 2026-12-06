@@ -45,6 +45,7 @@ delib.host {
       videoAcceleration = true;
       gsp.enable = true;
       modesetting.enable = true;
+      nvidiaPersistenced = true;
 
       powerManagement = {
         enable = true;
@@ -73,6 +74,18 @@ delib.host {
       };
     };
 
+    systemd.services.nvidia-settings-persist = lib.mkIf config.hardware.nvidia.nvidiaPersistenced {
+      description = "Apply persistent NVIDIA GPU settings";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "nvidia-persistenced.service" ];
+      requires = [ "nvidia-persistenced.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -pl 540";
+      };
+    };
+
     specialisation.vfio.configuration = {
       myconfig.features.virt-manager.vfio-passtrough = {
         enable = lib.mkForce true;
@@ -89,6 +102,7 @@ delib.host {
 
       services.xserver.videoDrivers = lib.mkForce [ "amdgpu" ];
       hardware.nvidia.prime.offload.enable = lib.mkForce false;
+      hardware.nvidia.nvidiaPersistenced = lib.mkForce false;
       hardware.nvidia.modesetting.enable = lib.mkForce false;
       hardware.nvidia.powerManagement.enable = lib.mkForce false;
       hardware.nvidia.powerManagement.finegrained = lib.mkForce false;
