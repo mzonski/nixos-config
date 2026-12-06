@@ -9,12 +9,12 @@ module {
 
   nixos.ifEnabled = {
     services.ollama = {
-      enable = false;
-      package = pkgs.unstable.ollama-cuda;
+      enable = true;
+      package = pkgs.ollama-cuda;
     };
 
     services.open-webui = {
-      enable = false;
+      enable = true;
       port = 8081;
     };
 
