@@ -53,6 +53,7 @@
               homeManagerUser
               system
               ;
+            allHosts = denixHosts;
           };
         };
 

@@ -92,6 +92,10 @@ delib.host {
       };
 
       services.nginx.enable = true;
+      services.exporters.node = {
+        enable = true;
+        openFirewall = true;
+      };
 
       services.git-sync = {
         enable = true;
@@ -102,6 +106,12 @@ delib.host {
       };
 
       homelab.enable = true;
+      homelab.monitoring.exporters.windows = {
+        port = 9101;
+        job = "corn_win";
+        interval = "30s";
+        timeout = "10s";
+      };
       homelab.networking = {
         enable = true;
         defaultVlan = "home";
@@ -145,16 +155,6 @@ delib.host {
 
     hardware.i2c.enable = true;
 
-    # TODO: Refactor prometheus exporters...
-    services.prometheus.exporters.node = {
-      enable = true;
-      port = 9100;
-      openFirewall = true;
-      enabledCollectors = [
-        "systemd"
-        "processes"
-      ];
-    };
   };
 
   home = {

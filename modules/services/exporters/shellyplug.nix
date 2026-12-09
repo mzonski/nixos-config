@@ -18,9 +18,11 @@ let
     allowNull
     ;
   serviceName = "shellyplug-exporter";
+  exporterName = "shellyplug";
+  defaultUsername = "admin";
 in
 module {
-  name = "services.${serviceName}";
+  name = "services.exporters.${exporterName}";
 
   options = moduleOptions {
     enable = boolOption false;
@@ -37,6 +39,12 @@ module {
     }) [ ];
   };
 
+  myconfig.ifEnabled =
+    { cfg, ... }:
+    {
+      homelab.monitoring.exporters.shellyplug.port = cfg.port;
+    };
+
   nixos.ifEnabled =
     { cfg, ... }:
     let
@@ -45,8 +53,8 @@ module {
         {
           inherit (plug) name host port;
         }
-        // lib.optionalAttrs (plug.authUsername != null) {
-          auth_username = plug.authUsername;
+        // lib.optionalAttrs (plug.authUsername != null || plug.authPasswordSecret != null) {
+          auth_username = if plug.authUsername != null then plug.authUsername else defaultUsername;
         }
         // lib.optionalAttrs (plug.authPasswordSecret != null) {
           auth_password = config.sops.placeholder.${plug.authPasswordSecret};

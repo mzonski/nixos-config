@@ -1,8 +1,8 @@
 {
   delib,
   host,
-  config,
-  pkgs,
+  lib,
+  allHosts,
   ...
 }:
 let
@@ -39,25 +39,43 @@ module {
 
   nixos.ifEnabled =
     { myconfig, cfg, ... }:
+    let
+      # Every exporter registered in `myconfig.homelab.monitoring.exporters` on any host, grouped by job.
+      registered = lib.concatLists (
+        lib.mapAttrsToList (
+          hostName: _:
+          lib.mapAttrsToList (name: exporter: {
+            inherit exporter;
+            address = if exporter.address != null then exporter.address else hostName;
+            job = if exporter.job != null then exporter.job else name;
+          }) allHosts.${hostName}.config.myconfig.homelab.monitoring.exporters
+        ) myconfig.hosts
+      );
+
+      exporterScrapeConfigs = lib.mapAttrsToList (
+        job: entries:
+        let
+          first = (lib.head entries).exporter;
+        in
+        {
+          job_name = job;
+          static_configs = map (
+            { address, exporter, ... }:
+            {
+              targets = [ "${address}:${toString exporter.port}" ];
+            }
+            // lib.optionalAttrs (exporter.labels != { }) { inherit (exporter) labels; }
+          ) entries;
+        }
+        // lib.optionalAttrs (first.interval != null) { scrape_interval = first.interval; }
+        // lib.optionalAttrs (first.timeout != null) { scrape_timeout = first.timeout; }
+      ) (lib.groupBy (e: e.job) registered);
+    in
     {
       systemd.services.prometheus = {
         after = [ "zfs.target" ];
         requires = [ "zfs.target" ];
       };
-
-      sops = {
-        secrets = {
-          tailscale_tailnet.sopsFile = host.secretsFile;
-          tailscale_oauth_client_id.sopsFile = host.secretsFile;
-          tailscale_oauth_client_secret.sopsFile = host.secretsFile;
-        };
-        templates.tailscale_exporter.content = ''
-          TAILSCALE_TAILNET=${config.sops.placeholder.tailscale_tailnet}
-          TAILSCALE_OAUTH_CLIENT_ID=${config.sops.placeholder.tailscale_oauth_client_id}
-          TAILSCALE_OAUTH_CLIENT_SECRET=${config.sops.placeholder.tailscale_oauth_client_secret}
-        '';
-      };
-      services.nginx.statusPage = true;
 
       services.${serviceName} = {
         enable = true;
@@ -68,148 +86,7 @@ module {
         globalConfig.scrape_interval = "10s";
         retentionTime = "90d";
 
-        # TODO: Refactor
-        scrapeConfigs = [
-          {
-            job_name = "node";
-            static_configs = [
-              {
-                targets = [
-                  "tomato:9100"
-                  "corn:9100"
-                ];
-              }
-            ];
-          }
-          {
-            job_name = "speedtest";
-            scrape_interval = "5m";
-            scrape_timeout = "5m";
-            static_configs = [
-              {
-                targets = [
-                  "tomato:9798"
-                ];
-              }
-            ];
-          }
-          {
-            job_name = "smart";
-            scrape_interval = "1h";
-            scrape_timeout = "1h";
-            static_configs = [
-              {
-                targets = [
-                  "tomato:${toString myconfig.services.smartctl-exporter.port}"
-                ];
-              }
-            ];
-          }
-          {
-            job_name = "corn_win";
-            scrape_interval = "30s";
-            scrape_timeout = "10s";
-            static_configs = [
-              {
-                targets = [
-                  "corn:9101"
-                ];
-              }
-            ];
-          }
-          {
-            job_name = "tailscale";
-            scrape_interval = "1m";
-            static_configs = [
-              {
-                targets = [
-                  "tomato:${toString config.services.prometheus.exporters.tailscale.port}"
-                ];
-              }
-            ];
-          }
-          {
-            job_name = "tailscale-client";
-            scrape_interval = "1m";
-            static_configs = [
-              {
-                targets = [ "100.100.100.100:80" ];
-                labels.tailscale_machine = host.name;
-              }
-            ];
-          }
-          {
-            job_name = "postgres";
-            static_configs = [
-              {
-                targets = [
-                  "tomato:${toString config.services.prometheus.exporters.postgres.port}"
-                ];
-              }
-            ];
-          }
-          {
-            job_name = "nginx";
-            static_configs = [
-              {
-                targets = [
-                  "tomato:${toString config.services.prometheus.exporters.nginx.port}"
-                ];
-              }
-            ];
-          }
-          {
-            job_name = "postfix";
-            static_configs = [
-              {
-                targets = [
-                  "tomato:${toString config.services.prometheus.exporters.postfix.port}"
-                ];
-              }
-            ];
-          }
-          {
-            job_name = "shellyplug";
-            static_configs = [
-              {
-                targets = [
-                  "tomato:${toString myconfig.services.shellyplug-exporter.port}"
-                ];
-              }
-            ];
-          }
-        ];
-
-        exporters.tailscale = {
-          enable = true;
-          package = pkgs.unstable.prometheus-tailscale-exporter;
-          environmentFile = config.sops.templates.tailscale_exporter.path;
-        };
-
-        exporters.postgres = {
-          enable = true;
-          dataSourceName = "user=postgres-exporter host=/run/postgresql port=${toString myconfig.services.postgres.port} database=postgres";
-        };
-
-        exporters.nginx = {
-          enable = true;
-        };
-
-        exporters.postfix = {
-          enable = true;
-          systemd.enable = true;
-        };
-
-        exporters.node = {
-          enable = true;
-          port = 9100;
-          enabledCollectors = [
-            "systemd"
-            "processes"
-            "nfs"
-            "nfsd"
-          ];
-        };
+        scrapeConfigs = exporterScrapeConfigs;
       };
     };
 }

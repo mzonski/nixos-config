@@ -136,9 +136,15 @@ delib.host {
 
       coolercontrol.enable = true;
       qbittorrent.enable = true;
-      nginx.enable = true;
+      nginx = {
+        enable = true;
+        exporter.enable = true;
+      };
       grafana.enable = true;
-      postgres.enable = true;
+      postgres = {
+        enable = true;
+        exporter.enable = true;
+      };
       pocket-id.enable = true;
       gitea.enable = true;
       vaultwarden.enable = true;
@@ -148,13 +154,28 @@ delib.host {
       prometheus.enable = true;
       influxdb.enable = true;
       uptime-kuma.enable = true;
-      speedtest-exporter.enable = true;
-      smartctl-exporter.enable = true;
+      exporters.speedtest.enable = true;
+      exporters.node = {
+        enable = true;
+        collectors = [
+          "systemd"
+          "processes"
+          "nfs"
+          "nfsd"
+        ];
+      };
       hydra.enable = true;
-      tailscale-server.enable = true;
-      postfix.enable = true;
+      tailscale-server = {
+        enable = true;
+        exporter.enable = true;
+      };
+      postfix = {
+        enable = true;
+        exporter.enable = true;
+      };
       smartd = {
         enable = true;
+        exporter.enable = true;
         devices = [
           "/dev/sda"
           "/dev/sdb"
@@ -165,7 +186,8 @@ delib.host {
         enable = true;
         dir = "/nas/files/Public";
       };
-      shellyplug-exporter = {
+
+      exporters.shellyplug = {
         enable = true;
         plugs = [
           {

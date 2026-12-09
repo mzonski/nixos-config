@@ -6,15 +6,25 @@ let
     intOption
     moduleOptions
     ;
-  serviceName = "speedtest-exporter";
+  exporterName = "speedtest";
 in
 module {
-  name = "services.${serviceName}";
+  name = "services.exporters.${exporterName}";
 
   options = moduleOptions {
     enable = boolOption false;
     port = intOption 9798;
   };
+
+  myconfig.ifEnabled =
+    { cfg, ... }:
+    {
+      homelab.monitoring.exporters.speedtest = {
+        inherit (cfg) port;
+        interval = "5m";
+        timeout = "5m";
+      };
+    };
 
   nixos.always = {
     imports = [ inputs.nixZpkgs.nixosModules.speedtest-exporter ];
