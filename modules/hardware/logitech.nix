@@ -39,11 +39,10 @@ module {
     systemd.user.services.solaar = {
       Unit = {
         Description = "Solaar - Logitech Unifying Receiver configuration tool";
-        After = "display-manager.service";
+        After = [ "graphical-session.target" ];
+        PartOf = [ "graphical-session.target" ];
       };
-      Install = {
-        WantedBy = [ "default.target" ];
-      };
+      Install.WantedBy = [ "graphical-session.target" ];
       Service = {
         ExecStart = "${pkg}/bin/solaar --window=hide";
         Restart = "on-failure";
