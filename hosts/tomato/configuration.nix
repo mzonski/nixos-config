@@ -154,6 +154,7 @@ delib.host {
       prometheus.enable = true;
       influxdb.enable = true;
       uptime-kuma.enable = true;
+      home-assistant.enable = true;
       exporters.speedtest.enable = true;
       exporters.node = {
         enable = true;
