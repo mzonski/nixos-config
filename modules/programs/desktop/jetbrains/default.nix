@@ -47,7 +47,7 @@ module {
   };
 
   home.ifEnabled = {
-    home.packages = with pkgs.unstable.jetbrains; [
+    home.packages = with pkgs.unstable; [
       webstorm
       pycharm
       rust-rover
