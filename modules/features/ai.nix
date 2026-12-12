@@ -1,4 +1,9 @@
-{ delib, pkgs, ... }:
+{
+  delib,
+  pkgs,
+  inputs,
+  ...
+}:
 let
   inherit (delib) singleEnableOption module;
 in
@@ -7,10 +12,17 @@ module {
 
   options = singleEnableOption false;
 
+  nixos.always = {
+    disabledModules = [ "services/misc/ollama.nix" ];
+    imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/misc/ollama.nix" ];
+  };
+
   nixos.ifEnabled = {
     services.ollama = {
       enable = true;
-      package = pkgs.ollama-cuda;
+      #package = pkgs.ollama-cuda;
+      package = pkgs.unstable.ollama-cuda;
+      # environmentVariables.OLLAMA_CONTEXT_LENGTH = "1048576";
     };
 
     services.open-webui = {
