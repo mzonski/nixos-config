@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796142156,
-        "narHash": "sha256-4PhZGz54u08gZ6S1Uz4KAjXqtcI7dfD6oM+B6j37FKk=",
+        "lastModified": 1796636951,
+        "narHash": "sha256-K0nigjzwu6Iqs6jVD8OD0VM+evmu//Eb0U8bTvN0hPE=",
         "owner": "asus-linux-drivers",
         "repo": "asus-numberpad-driver",
-        "rev": "1f4d7c131c2fca17cba149dceaad2d832acde108",
+        "rev": "a823556fa5cf39d0591c6e74e0d2e6e7e8b443cd",
         "type": "github"
       },
       "original": {
@@ -95,11 +95,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796392436,
-        "narHash": "sha256-nsdqvA9bfTGSHRV2ixXHzflDCsug/g5JobtidNYRNg4=",
+        "lastModified": 1796716074,
+        "narHash": "sha256-wGhwTKDAGrrQGbSApViwkp7FnvUweOaAm3gepWjGTUI=",
         "owner": "catppuccin",
         "repo": "nix",
-        "rev": "03f1745409304d845eb408645d815c5469ad9939",
+        "rev": "7a08da8dcaba5ac932ac3365a5dec0be3c594b70",
         "type": "github"
       },
       "original": {
@@ -217,11 +217,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796026689,
-        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+        "lastModified": 1796676218,
+        "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+        "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
         "type": "github"
       },
       "original": {
@@ -238,11 +238,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795675596,
-        "narHash": "sha256-km3o+8m3K1f2sE5wWEhB+e+bKZF3FDQrrcTmdMTwwys=",
+        "lastModified": 1796686835,
+        "narHash": "sha256-puFHB1QzHbfwIwsBcooNuZL6Zfhn41ShH7S4Xz6UPsw=",
         "owner": "arximus88",
         "repo": "figma-linux-next",
-        "rev": "46884dc70d27a82315a21057c6ea2c75d8be5f5a",
+        "rev": "7f942a3fc473e7a8cebf431ed31721064a81ec5e",
         "type": "github"
       },
       "original": {
@@ -260,11 +260,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1796356972,
-        "narHash": "sha256-SwQP5PBg4LnaF5bW7lpaNaEC4DZVMYPYczzeNvMfoCo=",
+        "lastModified": 1796788972,
+        "narHash": "sha256-1iytXllryyyrfn45WwFtAlEznsbh6Qx53br0viSC2H8=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "856c59ed46297a3d1c189092e1e906845a94fda1",
+        "rev": "1078dce9f0397341d558818aad5a4c931ce4ce93",
         "type": "gitlab"
       },
       "original": {
@@ -422,6 +422,24 @@
         "type": "github"
       }
     },
+    "flake-parts_6": {
+      "inputs": {
+        "nixpkgs-lib": "nixpkgs-lib_5"
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "flake-programs-sqlite": {
       "inputs": {
         "nixpkgs": [
@@ -430,11 +448,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796409562,
-        "narHash": "sha256-mol/sa3kc4NBVimcpLNI3+LwinZh0eiruy+THnTncSM=",
+        "lastModified": 1796823322,
+        "narHash": "sha256-ImRmcoE0XC2Jsa2R33wiu2fqGc3gVYyJTEfd8rVSONA=",
         "owner": "wamserma",
         "repo": "flake-programs-sqlite",
-        "rev": "79211ca0b2d6b48dc1d6d32537c828d82d93f703",
+        "rev": "f9d9a87d715c099b3fbd3ee9d241cc1c4bff2d93",
         "type": "github"
       },
       "original": {
@@ -535,11 +553,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796372043,
-        "narHash": "sha256-s1jmgqHYTrpGnnSWo23HfpZyj6kxz5TVQp0EkVZFqdE=",
+        "lastModified": 1796829505,
+        "narHash": "sha256-eYn5LS5/s/stOU4vUMczvJAbnvk6bwYB5AE8EBqyLXM=",
         "owner": "RayLabsHQ",
         "repo": "gitea-mirror",
-        "rev": "abd313abb0e4ab276905596ecc4b3c81a72f2b86",
+        "rev": "2eb522206a5d221ab007d0688d12a96237822786",
         "type": "github"
       },
       "original": {
@@ -736,11 +754,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796430001,
-        "narHash": "sha256-eICOYuuZVFOFyuw5u1Qocmi6vr28X+A7cjqOlCdOQeE=",
+        "lastModified": 1796785475,
+        "narHash": "sha256-jJp58foFiXcN1+u5uNfvxn5+GL/gi9+PvAY7rDlqvHI=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "51547019bd1763a699d58094eb390b00958a25a9",
+        "rev": "b1a0c978e67b5f91f017e675e1c3a95745c439a0",
         "type": "github"
       },
       "original": {
@@ -754,11 +772,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1796407268,
-        "narHash": "sha256-KtIrpwLZHBZAEb4ledtpK2p/pwIhHh7RYbkg4e4+sqs=",
+        "lastModified": 1796842859,
+        "narHash": "sha256-CRZgwgIMv6m9Hp67x4qEsUHbRFc0m4svzM4pS++Rthk=",
         "owner": "ryoppippi",
         "repo": "nix-claude-code",
-        "rev": "e49d9b4d6b48217ee087c7bb665035c4bf3143c0",
+        "rev": "1019c7e69748a5aac682b1fadb23d77ef2fa8729",
         "type": "github"
       },
       "original": {
@@ -827,14 +845,15 @@
         "nixpkgs": "nixpkgs_8",
         "sops-nix": "sops-nix",
         "speedtest-exporter": "speedtest-exporter",
-        "usb-sniffer": "usb-sniffer"
+        "usb-sniffer": "usb-sniffer",
+        "zonni-fonts": "zonni-fonts"
       },
       "locked": {
-        "lastModified": 1796466581,
-        "narHash": "sha256-gUzs74tJfpSU9pQS3Mt4NDF4o0XfPq1gUEV1Yw306Rc=",
+        "lastModified": 1796894066,
+        "narHash": "sha256-/NIrRfz3diqWOx0iI0zBrCewVM0NRCD8QO0BfLNAc1M=",
         "ref": "refs/heads/main",
-        "rev": "4e5d4ce0da97c29633282b00c0deebfde99b305a",
-        "revCount": 54,
+        "rev": "8c2aa50d694c5a53d50c801c5dcd7843be826dae",
+        "revCount": 60,
         "type": "git",
         "url": "ssh://gitea@git.tomato.local.zonni.pl/ZONIA/nixZpkgs.git"
       },
@@ -878,11 +897,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1796139414,
-        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+        "lastModified": 1796859093,
+        "narHash": "sha256-51FTui4/k5GFl9Zg+sKkLd/wzJeqkpzS8jzzxhT1dms=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+        "rev": "1a1580fdca23cb28a98e75784529a189542ab01e",
         "type": "github"
       },
       "original": {
@@ -968,6 +987,21 @@
         "type": "github"
       }
     },
+    "nixpkgs-lib_5": {
+      "locked": {
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
     "nixpkgs-src": {
       "flake": false,
       "locked": {
@@ -1034,13 +1068,29 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs_11": {
       "locked": {
-        "lastModified": 1795959198,
-        "narHash": "sha256-HunDlGCH5bjca3BHwRWYAEysLtHazGhqteeKXWH04Pk=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1796122893,
+        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
         "type": "github"
       },
       "original": {
@@ -1225,11 +1275,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796303628,
-        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+        "lastModified": 1796436265,
+        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
         "owner": "mic92",
         "repo": "sops-nix",
-        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
         "type": "github"
       },
       "original": {
@@ -1365,6 +1415,25 @@
       "original": {
         "type": "git",
         "url": "ssh://gitea@git.tomato.local.zonni.pl/zonni/usb-sniffer.git"
+      }
+    },
+    "zonni-fonts": {
+      "inputs": {
+        "flake-parts": "flake-parts_6",
+        "nixpkgs": "nixpkgs_11"
+      },
+      "locked": {
+        "lastModified": 1796893747,
+        "narHash": "sha256-zPzMfmT8ZJXMvoke5JgWih0SMH4z8w42BLqEKdp2YGg=",
+        "ref": "refs/heads/main",
+        "rev": "bec63d6f51ef89c4e8e03b8c6aefeb3e44b6ec79",
+        "revCount": 2,
+        "type": "git",
+        "url": "ssh://gitea@git.tomato.local.zonni.pl/ZONIA/zonni-fonts.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://gitea@git.tomato.local.zonni.pl/ZONIA/zonni-fonts.git"
       }
     }
   },

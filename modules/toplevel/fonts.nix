@@ -1,4 +1,9 @@
-{ delib, host, ... }:
+{
+  delib,
+  host,
+  inputs,
+  ...
+}:
 delib.module {
   name = "font.desktop.config";
 
@@ -7,6 +12,11 @@ delib.module {
   nixos.ifEnabled =
     { myconfig, ... }:
     {
+      fonts.packages = [
+        inputs.nixZpkgs.packages.windows-fonts
+        inputs.nixZpkgs.packages.macos-fonts
+      ];
+
       fonts.fontconfig = {
         enable = true;
         includeUserConf = true;
