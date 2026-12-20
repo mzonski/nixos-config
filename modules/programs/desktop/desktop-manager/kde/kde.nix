@@ -24,6 +24,8 @@ module {
 
     environment.systemPackages = with pkgs; [
       kdotool
+
+      kdePackages.filelight
     ];
   };
 }
