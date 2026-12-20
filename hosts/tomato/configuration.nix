@@ -197,6 +197,30 @@ delib.host {
             authUsername = "admin";
             authPasswordSecret = "shelly_password";
           }
+          {
+            name = "Homelab";
+            host = "10.0.3.31";
+            authUsername = "admin";
+            authPasswordSecret = "shelly_password";
+          }
+          {
+            name = "Secondary Monitor";
+            host = "10.0.3.11";
+            authUsername = "admin";
+            authPasswordSecret = "shelly_password";
+          }
+          {
+            name = "Primary Monitor";
+            host = "10.0.3.12";
+            authUsername = "admin";
+            authPasswordSecret = "shelly_password";
+          }
+          {
+            name = "Power Brick";
+            host = "10.0.3.13";
+            authUsername = "admin";
+            authPasswordSecret = "shelly_password";
+          }
         ];
       };
 

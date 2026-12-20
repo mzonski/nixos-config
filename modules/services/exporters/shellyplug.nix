@@ -1,6 +1,7 @@
 {
   delib,
   host,
+  inputs,
   config,
   pkgs,
   lib,
@@ -95,7 +96,9 @@ module {
           Type = "simple";
           DynamicUser = true;
           LoadCredential = "config.yaml:${config.sops.templates."${serviceName}-config".path}";
-          ExecStart = "${lib.getExe pkgs.local.${serviceName}} run --config %d/config.yaml";
+          ExecStart = "${
+            lib.getExe inputs.nixZpkgs.packages.shellyplug-exporter
+          } run --config %d/config.yaml";
           Restart = "always";
           RestartSec = 5;
 
