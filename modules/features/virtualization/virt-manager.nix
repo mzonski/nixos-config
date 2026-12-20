@@ -99,6 +99,7 @@ module {
             package = pkgs.qemu_full;
             runAsRoot = true;
             swtpm.enable = true;
+            vhostUserPackages = [ pkgs.virtiofsd ];
             verbatimConfig =
               let
                 cgroupAcls = [
