@@ -224,6 +224,8 @@ delib.host {
         ];
       };
 
+      protonvpn-pfsense-updater.enable = true;
+
       exporters.shellytrv = {
         enable = true;
         gatewayHost = "10.0.3.30";
