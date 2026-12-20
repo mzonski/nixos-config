@@ -75,6 +75,7 @@ module {
         configDir = cfg.configDir;
         extraComponents = cfg.extraComponents;
         extraPackages = python3Packages: [ python3Packages.psycopg2 ];
+        customComponents = [ pkgs.local.hass-energa-my-meter ];
 
         config = {
           default_config = { };
