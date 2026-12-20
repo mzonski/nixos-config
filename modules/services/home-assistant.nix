@@ -2,6 +2,7 @@
   delib,
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -28,6 +29,7 @@ module {
       "radio_browser"
       "esphome"
       "shelly"
+      "google_translate"
     ];
   };
 
@@ -37,7 +39,7 @@ module {
       homelab.db.${serviceName} = {
         type = "postgres";
       };
-      homelab.reverse-proxy.assistant = {
+      homelab.reverse-proxy.${serviceName} = {
         port = cfg.port;
         root = true;
         requireAuth = false;
@@ -49,8 +51,8 @@ module {
   nixos.ifEnabled =
     { myconfig, cfg, ... }:
     {
-      users.users.${serviceName}.uid = lib.mkForce 985;
-      users.groups.${serviceName}.gid = lib.mkForce 987;
+      users.users.${serviceName}.uid = lib.mkForce 970;
+      users.groups.${serviceName}.gid = lib.mkForce 970;
 
       systemd.tmpfiles.rules = [
         "d ${cfg.configDir} 0770 ${serviceName} ${serviceName} - -"
