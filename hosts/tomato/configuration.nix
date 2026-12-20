@@ -199,6 +199,22 @@ delib.host {
           }
         ];
       };
+
+      exporters.shellytrv = {
+        enable = true;
+        gatewayHost = "10.0.3.30";
+        passwordSecret = "shelly_password";
+        trvs = [
+          {
+            name = "Bedroom";
+            id = 200;
+          }
+          {
+            name = "Living Room";
+            id = 201;
+          }
+        ];
+      };
     };
   };
 
